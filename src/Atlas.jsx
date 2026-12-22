@@ -166,7 +166,7 @@ export default function Atlas({ sites, onPick, focus, reset, open }) {
         <canvas ref={canvas} />
         {fallback && (
           <img
-            src="/atlas.webp"
+            src="./atlas.webp"
             style={{
               position: 'absolute',
               left: view.x - 2647 * scale,

@@ -9,7 +9,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
   page.on('pageerror', console.error)
   page.setDefaultTimeout(7500)
-  await page.goto('http://localhost:4173/')
+  await page.goto(process.env.ATLAS_URL || 'http://localhost:4173/')
   await page.locator('.intro').waitFor()
   await page.locator('.intro').waitFor({ state: 'hidden' })
   await page.getByText('Energetika', { exact: false }).first().click()

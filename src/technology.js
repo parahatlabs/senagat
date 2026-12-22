@@ -153,7 +153,7 @@ const cotton = {
 }
 export function bookUrl(book, pages) {
   const author = book === applied ? 'gurbanow' : 'geldinyyazow'
-  return '/books/' + author + '-' + pages.replace('–', '-') + '.pdf'
+  return './books/' + author + '-' + pages.replace('–', '-') + '.pdf'
 }
 export const technology = {
   garabogaz: {

@@ -138,7 +138,7 @@ export default function Factory({ site, back }) {
     <article className="factory">
       <div className="factory-bar">
         <div>
-          <img src="/mark.svg" alt="" /> SENAGAT
+          <img src="./mark.svg" alt="" /> SENAGAT
         </div>
         <button onClick={back}>
           <ChevronLeft />

@@ -241,7 +241,7 @@ function App() {
             close()
           }}
         >
-          <img src="/mark.svg" />
+          <img src="./mark.svg" />
           <div>
             SENAGAT<small>Türkmenistanyň senagat kartasy</small>
           </div>
@@ -473,4 +473,4 @@ function App() {
 }
 createRoot(document.getElementById('root')).render(<App />)
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  navigator.serviceWorker.register('/sw.js')
+  navigator.serviceWorker.register('./sw.js')

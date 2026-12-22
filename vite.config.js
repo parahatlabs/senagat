@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 
 export default defineConfig({
+  base: './',
   plugins: [
     {
       name: 'offline-atlas',
@@ -20,9 +21,9 @@ export default defineConfig({
           )
           .sort()
         const paths = [
-          '/',
-          ...assets.map((f) => '/' + f),
-          ...Object.keys(bundle).map((f) => '/' + f),
+          './',
+          ...assets.map((f) => './' + f),
+          ...Object.keys(bundle).map((f) => './' + f),
         ]
         const hash = createHash('sha256')
           .update(JSON.stringify(paths))

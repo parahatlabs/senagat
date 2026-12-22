@@ -123,9 +123,9 @@ export function createScene(canvas, redraw) {
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 5000)
   camera.position.z = 2000
   const loader = new T.TextureLoader()
-  const map = loader.load('/atlas.webp', redraw)
+  const map = loader.load('./atlas.webp', redraw)
   map.colorSpace = T.SRGBColorSpace
-  const height = loader.load('/height.png', redraw)
+  const height = loader.load('./height.png', redraw)
   const terrain = new T.Mesh(
     new T.PlaneGeometry(5120, 4352, 320, 272),
     new T.MeshBasicMaterial({ map }),
@@ -194,7 +194,7 @@ export function globe(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, context, alpha: true })
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(42, 1, 0.1, 20)
-  const map = new T.TextureLoader().load('/earth.jpg')
+  const map = new T.TextureLoader().load('./earth.jpg')
   map.colorSpace = T.SRGBColorSpace
   const sphere = new T.Mesh(
     new T.SphereGeometry(1, 80, 48),

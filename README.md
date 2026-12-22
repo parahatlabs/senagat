@@ -31,3 +31,7 @@ Sunum için `npm run build` ardından `npm run preview` çalıştırın. Tarayı
 `src/data.js` içindeki her kısa ad için `src/technology.js` dosyasına hammadde, üretim aşamaları, açıklama ve varsa kitap sayfalarını ekleyin. `src/photos.json` aynı kısa adı kullanarak fotoğraf dosyalarını, Türkmence açıklamaları ve kaynak sayfalarını eşleştirir. Her kaynak yalnızca ilgili ürün, tesis veya sektör için kullanılır. Örnek görsellerin açıklamasında “Mysal” ya da “nusgasy” ifadesini kullanın.
 
 `public/photos` ve `public/books` altındaki dosyalar derlemede çevrimdışı önbelleğe alınır. PDF kesitleri kullanıcının paylaştığı M. Gurbanow, *Amaly himiýa* (2010) ve M. Geldinyýazow, *Türkmenistanyň tebigy baýlyklary we olary gaýtadan işlemek* (2010) kitaplarından alınmıştır. Dosya adları basılı sayfa numaralarını gösterir. Dış kaynakların ve kitap alıntılarının yeniden dağıtım izinleri doğrulanmadı.
+
+## GitHub Pages
+
+[Canlı uygulama](https://parahatlabs.github.io/senagat/) GitHub Pages üzerinde çalışır. `main` dalına her gönderimde `.github/workflows/pages.yml` bağımlılıkları kilit dosyasından kurar, uygulamayı derler ve yalnızca `dist` dizinini yayınlar. Haritanın, tesis sayfalarının ve çevrimdışı kaynakların canlı sürümünü doğrulamak için `ATLAS_URL=https://parahatlabs.github.io/senagat/ npm test` komutunu kullanabilirsiniz.
