@@ -123,13 +123,29 @@ export function createScene(canvas, redraw) {
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 5000)
   camera.position.z = 2000
   const loader = new T.TextureLoader()
-  const map = loader.load('./atlas.webp', redraw)
-  map.colorSpace = T.SRGBColorSpace
+  let texturePath
+  let destroyed = false
+  function loadTerrain(path) {
+    texturePath = path
+    loader.load(path, (texture) => {
+      if (destroyed || texturePath !== path) {
+        texture.dispose()
+        return
+      }
+      texture.colorSpace = T.SRGBColorSpace
+      terrain.material.map?.dispose()
+      terrain.material.map = texture
+      terrain.material.needsUpdate = true
+      terrain.visible = true
+      redraw()
+    })
+  }
   const height = loader.load('./height.png', redraw)
   const terrain = new T.Mesh(
     new T.PlaneGeometry(5120, 4352, 320, 272),
-    new T.MeshBasicMaterial({ map }),
+    new T.MeshBasicMaterial(),
   )
+  terrain.visible = false
   // Relief is already shaded in the satellite texture.
   terrain.material.onBeforeCompile = (shader) => {
     shader.uniforms.elevation = { value: height }
@@ -149,7 +165,8 @@ export function createScene(canvas, redraw) {
   const models = new Map()
   let width, heightPx
   return {
-    paint(w, h, view, markers) {
+    paint(w, h, view, markers, path) {
+      if (path !== texturePath) loadTerrain(path)
       if (w !== width || h !== heightPx) {
         width = w
         heightPx = h
@@ -181,6 +198,7 @@ export function createScene(canvas, redraw) {
       renderer.render(scene, camera)
     },
     destroy() {
+      destroyed = true
       dispose(scene)
       height.dispose()
       renderer.dispose()

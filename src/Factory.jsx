@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react'
 import { icons, sectors } from './data'
+import { ThemeButton } from './Theme'
 import Diagram from './process/Diagram'
 import photos from './photos.json'
 import { technology, bookUrl } from './technology'
@@ -120,7 +121,7 @@ function Gallery({ images }) {
   )
 }
 
-export default function Factory({ site, back }) {
+export default function Factory({ site, back, theme }) {
   const { feed, steps, note, books, link } = technology[site.slug]
   const images = photos[site.slug]
   const sources = [
@@ -142,6 +143,7 @@ export default function Factory({ site, back }) {
         <div>
           <img src="./mark.svg" alt="" /> SENAGAT
         </div>
+        <ThemeButton theme={theme} />
         <button onClick={back}>
           <ChevronLeft />
           Yza dolan
@@ -178,14 +180,12 @@ export default function Factory({ site, back }) {
             <button
               className="show-process"
               onClick={() =>
-                document
-                  .getElementById('process')
-                  .scrollIntoView({
-                    behavior: matchMedia('(prefers-reduced-motion: reduce)')
-                      .matches
-                      ? 'instant'
-                      : 'smooth',
-                  })
+                document.getElementById('process').scrollIntoView({
+                  behavior: matchMedia('(prefers-reduced-motion: reduce)')
+                    .matches
+                    ? 'instant'
+                    : 'smooth',
+                })
               }
             >
               Tehnologik shema <ArrowDown />

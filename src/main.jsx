@@ -21,6 +21,7 @@ import './style.css'
 import { sites, sectors, icons } from './data'
 import Atlas from './Atlas'
 import Factory from './Factory'
+import { ThemeButton, useTheme } from './Theme'
 import { globe } from './scene'
 
 function Intro({ end }) {
@@ -90,6 +91,7 @@ function leaveFactory() {
 }
 
 function App() {
+  const theme = useTheme()
   const [detail, setDetail] = useState(routedSite)
   const [arriving, transition] = useState(false)
   useEffect(() => {
@@ -218,10 +220,18 @@ function App() {
     }
   }, [])
   if (detail)
-    return <Factory key={detail.slug} site={detail} back={leaveFactory} />
+    return (
+      <Factory
+        theme={theme}
+        key={detail.slug}
+        site={detail}
+        back={leaveFactory}
+      />
+    )
   return (
     <main className={arriving ? 'arriving' : ''}>
       <Atlas
+        day={theme.day}
         sites={visible}
         focus={focus}
         reset={reset}
@@ -280,6 +290,7 @@ function App() {
           )}
         </div>
         <div className="tools">
+          <ThemeButton theme={theme} />
           <button
             className="glass"
             aria-label="Saz"

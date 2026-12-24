@@ -29,7 +29,7 @@
 }
 .phase-switch button {
   padding: 7px 15px;
-  color: #c4cfd9;
+  color: var(--secondary);
   font-size: 14px;
   border-radius: 8px;
 }
@@ -218,7 +218,7 @@
   }
 }
 .show-process {
-  color: var(--gold);
+  color: var(--accent);
   margin-top: 16px;
   gap: 7px;
   min-height: 32px;
@@ -227,7 +227,7 @@
   width: 17px;
 }
 .show-process:hover {
-  color: #ffe1ad;
+  color: var(--ink);
 }
 .factory dialog.wide .diagram-bar {
   position: sticky;

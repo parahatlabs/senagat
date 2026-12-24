@@ -13,6 +13,9 @@ try {
   await page.goto(process.env.ATLAS_URL || 'http://localhost:4173/')
   await page.locator('.intro').waitFor()
   await page.locator('.intro').waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'night')
+  await page.getByRole('button', { name: 'Gündizki görnüş' }).click()
+  await page.locator('html[data-theme="day"]').waitFor({ state: 'attached' })
   await page.getByText('Energetika', { exact: false }).first().click()
   assert.equal(await page.locator('.pin').count(), 2)
   await page.locator('aside button').nth(1).click()
@@ -24,6 +27,11 @@ try {
   await page.locator('.rows button').first().click()
   const detail = await opened
   await detail.locator('.factory h1').waitFor()
+  assert.equal(await detail.locator('html').getAttribute('data-theme'), 'day')
+  await detail.getByRole('button', { name: 'Gijeki görnüş' }).click()
+  await page.locator('html[data-theme="night"]').waitFor({ state: 'attached' })
+  await detail.getByRole('button', { name: 'Gündizki görnüş' }).click()
+  await page.locator('html[data-theme="day"]').waitFor({ state: 'attached' })
   assert.match(detail.url(), /#\/karhana\/dashoguz/)
   assert.equal(await detail.locator('.sheet').count(), 0)
   const closed = detail.waitForEvent('close')
@@ -37,6 +45,12 @@ try {
   await page.waitForTimeout(800)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
+  await page.locator('html[data-theme="day"]').waitFor({ state: 'attached' })
+  await page.evaluate(async () => {
+    const image = new Image()
+    image.src = './atlas-day.webp'
+    await image.decode()
+  })
   await page.locator('input').fill('tejen')
   await page.locator('.rows button').first().click()
   await page.locator('.factory h1').waitFor()
@@ -90,6 +104,8 @@ try {
   await page.locator('.rows').waitFor()
   assert.equal(await page.locator('input').inputValue(), 'tejen')
   await page.getByLabel('Ýap', { exact: true }).click()
+  await page.getByRole('button', { name: 'Gijeki görnüş' }).click()
+  await page.locator('html[data-theme="night"]').waitFor({ state: 'attached' })
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.evaluate(() => {
     window.open = () => null

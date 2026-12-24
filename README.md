@@ -8,6 +8,8 @@ Node.js 22.12+ ile `npm ci` ve `npm run dev` çalıştırın.
 
 Sunum için `npm run build` ardından `npm run preview` çalıştırın. Tarayıcıda http://localhost:4173/ adresini açın. Üretim sürümü ilk yüklemede tüm uygulama dosyalarını önbelleğe alır. Servis çalışanı localhost veya HTTPS gerektirir. Harici kaynak bağlantıları internet gerektirir. Sitedeki bilgi düğmesi açılış sahnesini tekrar oynatır. Ses varsayılan olarak kapalıdır.
 
+Harita ve tesis sayfalarındaki güneş ve ay düğmeleri gündüz ve gece temaları arasında geçiş yapar. İlk açılışta gece teması kullanılır. Tarayıcı seçiminizi saklar ve açık tesis pencerelerine uygular.
+
 ## Veri ekleme
 
 `src/data.js` içindeki `sites` dizisinin her satırı sırayla benzersiz kısa ad (slug), sektör numarası, tesis adı, şehir, vilayet, boylam, enlem, ürün, açıklama, kaynak URL'si, isteğe bağlı açılış yılı ve tasarım kapasitesidir. Sektörlerin sırası `sectors` ile belirlenir. Değişiklikten sonra yeniden derleyin.

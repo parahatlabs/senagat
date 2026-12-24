@@ -37,7 +37,8 @@ function groups(sites, v, small) {
 }
 const base = { dx: 0, dy: 0, zoom: 1, pitch: 0.94 }
 const clip = (x, l, h) => Math.max(l, Math.min(x, h))
-export default function Atlas({ sites, onPick, focus, reset, open }) {
+export default function Atlas({ sites, onPick, focus, reset, open, day }) {
+  const texture = day ? './atlas-day.webp' : './atlas.webp'
   const canvas = useRef(),
     scene = useRef(),
     pointers = useRef(new Map()),
@@ -57,7 +58,7 @@ export default function Atlas({ sites, onPick, focus, reset, open }) {
   const view = { ...cam, scale, x: cx + cam.dx, y: cy + cam.dy }
   const pins = groups(focus ? [focus] : sites, view, small)
   if (focus) pins[0].size = Math.min(small ? 1.85 : 3.3, pins[0].size * 1.7)
-  useEffect(() => {
+  useLayoutEffect(() => {
     let active = true
     scene.current = createScene(
       canvas.current,
@@ -77,7 +78,7 @@ export default function Atlas({ sites, onPick, focus, reset, open }) {
     }
   }, [])
   useLayoutEffect(() => {
-    scene.current?.paint(w, h, view, pins)
+    scene.current?.paint(w, h, view, pins, texture)
   })
   function fly(to) {
     cancelAnimationFrame(anim.current)
@@ -166,7 +167,7 @@ export default function Atlas({ sites, onPick, focus, reset, open }) {
         <canvas ref={canvas} />
         {fallback && (
           <img
-            src="./atlas.webp"
+            src={texture}
             style={{
               position: 'absolute',
               left: view.x - 2647 * scale,
