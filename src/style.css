@@ -657,7 +657,7 @@ dd {
   object-fit: contain;
   background: white;
 }
-.factory :is(.gallery, dialog) button:not(.cover),
+.factory figure :is(.gallery, dialog) button:not(.cover),
 .cover svg,
 .counter {
   position: absolute;
@@ -671,7 +671,7 @@ dd {
   display: grid;
   place-items: center;
 }
-.factory :is(.gallery, dialog) button:hover:not(.cover) {
+.factory figure :is(.gallery, dialog) button:hover:not(.cover) {
   background: #14191f;
   color: var(--gold);
 }

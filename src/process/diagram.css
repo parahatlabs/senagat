@@ -1,0 +1,237 @@
+.process-view {
+  padding: 30px 0 26px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 70px;
+}
+.process-title,
+.diagram-bar,
+.key,
+.unit-nav,
+.phase-switch {
+  display: flex;
+  align-items: center;
+}
+.process-title {
+  gap: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.process-title h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.phase-switch {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 4px;
+  gap: 3px;
+}
+.phase-switch button {
+  padding: 7px 15px;
+  color: #c4cfd9;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.phase-switch button[aria-pressed='true'] {
+  background: var(--gold);
+  color: #131921;
+}
+.blueprint {
+  background: #f8fafc;
+  color: #15283b;
+  border-radius: 15px;
+  overflow: hidden;
+  --space: clamp(14px, 2vw, 25px);
+  color-scheme: light;
+}
+.diagram-bar {
+  padding: 18px var(--space) 12px;
+  gap: 7px;
+}
+.diagram-bar h3 {
+  font-size: clamp(18px, 1.8vw, 25px);
+  margin: 0 auto 0 0;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.blueprint button {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #ced9e2;
+  flex-shrink: 0;
+  color: #35495d;
+}
+.blueprint button:hover:not(:disabled) {
+  background: #e1edf8;
+  color: #0f406c;
+}
+.blueprint button:disabled {
+  opacity: 0.37;
+  cursor: default;
+}
+.key {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 0 var(--space) 13px;
+}
+.key span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.key em {
+  font-size: 12px;
+  color: #465c73;
+  font-weight: 600;
+  font-style: normal;
+}
+.drawing {
+  margin: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8ba6bb transparent;
+  padding-bottom: 6px;
+}
+.machines {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.unit {
+  cursor: pointer;
+}
+.unit:hover .unit-tag,
+.unit:focus-visible .unit-tag {
+  stroke: #143a5c;
+  stroke-width: 2;
+}
+.unit-info {
+  border-top: 1px solid #d8e1ea;
+  display: flex;
+  gap: 20px;
+  align-items: start;
+  padding: 18px var(--space) 21px;
+  background: white;
+}
+.unit-info strong {
+  color: var(--phase);
+  font-size: 17px;
+  font-weight: 800;
+}
+.unit-info p {
+  margin: 4px 0 0;
+  color: #304459;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.unit-info code {
+  margin-top: 8px;
+  display: inline-block;
+  color: var(--phase);
+  font:
+    750 16px 'Manrope Variable',
+    sans-serif;
+}
+.unit-nav {
+  flex-shrink: 0;
+  gap: 8px;
+}
+.unit-nav b {
+  font-size: 13px;
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.process-view > .notice {
+  margin-top: 11px;
+}
+.factory dialog.wide {
+  width: 97vw;
+  max-width: 1800px;
+  overflow-y: auto;
+  max-height: 96dvh;
+  background: #f8fafc;
+  outline: none;
+}
+.factory dialog.wide .drawing > div {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .process-view {
+    padding-top: 21px;
+  }
+  .process-title h2 {
+    font-size: 21px;
+  }
+  .process-title {
+    gap: 12px;
+  }
+  .phase-switch {
+    width: 100%;
+  }
+  .phase-switch button {
+    flex: 1;
+  }
+  .unit-info {
+    display: block;
+    padding-top: 13px;
+  }
+  .unit-nav {
+    justify-content: space-between;
+    margin-bottom: 11px;
+  }
+  .unit-info p {
+    font-size: 14px;
+  }
+  .key {
+    gap: 5px 10px;
+  }
+  .key em {
+    display: none;
+  }
+  .key span {
+    font-size: 13px;
+  }
+  .diagram-bar h3 {
+    font-size: 16px;
+  }
+  .diagram-bar {
+    padding-top: 14px;
+  }
+  .blueprint button {
+    width: 32px;
+    height: 32px;
+  }
+  .drawing {
+    margin: 0 5px;
+  }
+}
+.show-process {
+  color: var(--gold);
+  margin-top: 16px;
+  gap: 7px;
+  min-height: 32px;
+}
+.show-process svg {
+  width: 17px;
+}
+.show-process:hover {
+  color: #ffe1ad;
+}
+.factory dialog.wide .diagram-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f8fafc;
+}

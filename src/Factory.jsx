@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import {
   ArrowUpRight,
+  ArrowDown,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   X,
 } from 'lucide-react'
 import { icons, sectors } from './data'
+import Diagram from './process/Diagram'
 import photos from './photos.json'
 import { technology, bookUrl } from './technology'
 
@@ -173,12 +175,27 @@ export default function Factory({ site, back }) {
                 </div>
               )}
             </dl>
+            <button
+              className="show-process"
+              onClick={() =>
+                document
+                  .getElementById('process')
+                  .scrollIntoView({
+                    behavior: matchMedia('(prefers-reduced-motion: reduce)')
+                      .matches
+                      ? 'instant'
+                      : 'smooth',
+                  })
+              }
+            >
+              Tehnologik shema <ArrowDown />
+            </button>
           </div>
         </div>
+        <Diagram slug={site.slug} steps={steps} />
         <div className="production">
           <div>
-            <h2>Önümçilik tehnologiýasy</h2>
-            <p className="notice">Önümçiligiň umumy ýörelgesi</p>
+            <h2>Önümçiligiň tapgyrlary</h2>
             <dl className="materials">
               <div>
                 <dt>Çig mal</dt>
@@ -230,6 +247,24 @@ export default function Factory({ site, back }) {
             )}
             <details open={!books}>
               <summary>Maglumat we surat çeşmeleri</summary>
+              {['tejen', 'garabogaz', 'maryurea'].includes(site.slug) && (
+                <>
+                  <a
+                    href="https://www.epa.gov/sites/default/files/2020-09/documents/8.1_synthetic_ammonia.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Ammiak · EPA AP-42, 8.1 <ArrowUpRight />
+                  </a>
+                  <a
+                    href="https://www.epa.gov/system/files/documents/2024-04/ap42_4thed_orig.pdf#page=501"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Karbamid · EPA AP-42, 6.14 <ArrowUpRight />
+                  </a>
+                </>
+              )}
               {sources.map((url, i) => (
                 <a href={url} key={url} target="_blank" rel="noreferrer">
                   {i === 0 ? 'Kärhana' : url === link ? 'Tehnologiýa' : 'Surat'}{' '}

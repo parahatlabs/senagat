@@ -35,3 +35,9 @@ Sunum için `npm run build` ardından `npm run preview` çalıştırın. Tarayı
 ## GitHub Pages
 
 [Canlı uygulama](https://parahatlabs.github.io/senagat/) GitHub Pages üzerinde çalışır. `main` dalına her gönderimde `.github/workflows/pages.yml` bağımlılıkları kilit dosyasından kurar, uygulamayı derler ve yalnızca `dist` dizinini yayınlar. Haritanın, tesis sayfalarının ve çevrimdışı kaynakların canlı sürümünü doğrulamak için `ATLAS_URL=https://parahatlabs.github.io/senagat/ npm test` komutunu kullanabilirsiniz.
+
+## Etkileşimli üretim şemaları
+
+Tesis sayfasındaki **Tehnologik shema** düğmesi 2D çizime gider. Ekipmanı seçerek veya oklarla ilerleyerek açıklamaları inceleyebilirsiniz. Büyütme penceresi, kaydırma ve SVG indirme çevrimdışı çalışır. Şemalar eğitim amaçlı sadeleştirilmiştir. Aynı üretim yöntemini kullanan tesisler çizimleri paylaşır.
+
+Yeni bir tesis eklerken `src/process/flows.js` içindeki `flows` tablosuna tesisin kısa adını ve ilgili süreçleri ekleyin. Ekipmanlar `src/process/Equipment.jsx` içinde çizilir. Bir aşamadaki ekipmana özel açıklama belirtilmezse o aşamanın `src/technology.js` açıklaması gösterilir.

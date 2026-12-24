@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { flows } from '../src/process/flows.js'
 import { sites } from '../src/data.js'
 import { technology, bookUrl } from '../src/technology.js'
 import { readFileSync } from 'node:fs'
@@ -52,6 +53,39 @@ try {
   await page.keyboard.press('Escape')
   await page.locator('dialog').waitFor({ state: 'hidden' })
   assert.equal(await page.locator('.factory').count(), 1)
+  await page.locator('.show-process').click()
+  const diagram = page.locator('.process-view')
+  assert.equal(await diagram.locator('.unit').count(), 10)
+  await diagram.getByLabel('Indiki enjam').click()
+  assert.equal(
+    await diagram.locator('.unit-info strong').textContent(),
+    'Ikinji reaktor',
+  )
+  await diagram.getByLabel('Shemany ulalt').click()
+  await diagram.locator('dialog[open]').waitFor()
+  await diagram.getByLabel('Doly görnüş').click()
+  await diagram.getByLabel('Sintez sütüni', { exact: true }).click()
+  assert.match(await diagram.locator('.unit-info code').textContent(), /2NH₃/)
+  await page.keyboard.press('Escape')
+  await diagram.locator('dialog').waitFor({ state: 'detached' })
+  assert.equal(
+    await diagram.locator('.unit-info strong').textContent(),
+    'Sintez sütüni',
+  )
+  await diagram.getByRole('button', { name: 'Karbamid', exact: true }).click()
+  assert.equal(await diagram.locator('.unit').count(), 8)
+  const download = page.waitForEvent('download')
+  await diagram.getByLabel('Shemany ýükle').click()
+  const drawing = readFileSync(await (await download).path(), 'utf8')
+  assert.ok(
+    await page.evaluate((s) => {
+      const doc = new DOMParser().parseFromString(s, 'image/svg+xml')
+      return (
+        !doc.querySelector('parsererror') &&
+        doc.querySelectorAll('.unit').length === 8
+      )
+    }, drawing),
+  )
   await page.getByText('Yza dolan').click()
   await page.locator('.rows').waitFor()
   assert.equal(await page.locator('input').inputValue(), 'tejen')
@@ -68,6 +102,13 @@ try {
   const files = new Set()
   for (const { slug } of sites) {
     assert.ok(technology[slug].steps.length >= 3, slug)
+    for (const flow of flows[slug]) {
+      flow.phases.forEach(([, units], i) => {
+        assert.ok(units.length > 0, slug)
+        for (const [, label, info] of units)
+          assert.ok(label && (info || technology[slug].steps[i]?.[1]), slug)
+      })
+    }
     assert.ok(photos[slug].length >= 2, slug)
     photos[slug].forEach((photo) => files.add(photo.src))
     technology[slug].books?.forEach(([book, pages]) =>
