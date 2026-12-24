@@ -15,7 +15,7 @@ export function useTheme() {
   }, [day])
   useEffect(() => {
     const sync = (e) => {
-      if (e.key === key || e.key === null) setDay(e.newValue === 'day')
+      if (e.key === key || e.key === null) setDay(e.newValue !== 'night')
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)

@@ -8,7 +8,7 @@ Node.js 22.12+ ile `npm ci` ve `npm run dev` çalıştırın.
 
 Sunum için `npm run build` ardından `npm run preview` çalıştırın. Tarayıcıda http://localhost:4173/ adresini açın. Üretim sürümü ilk yüklemede tüm uygulama dosyalarını önbelleğe alır. Servis çalışanı localhost veya HTTPS gerektirir. Harici kaynak bağlantıları internet gerektirir. Sitedeki bilgi düğmesi açılış sahnesini tekrar oynatır. Ses varsayılan olarak kapalıdır.
 
-Harita ve tesis sayfalarındaki güneş ve ay düğmeleri gündüz ve gece temaları arasında geçiş yapar. İlk açılışta gece teması kullanılır. Tarayıcı seçiminizi saklar ve açık tesis pencerelerine uygular.
+Harita ve tesis sayfalarındaki güneş ve ay düğmeleri gündüz ve gece temaları arasında geçiş yapar. İlk açılışta gündüz teması kullanılır. Tarayıcı seçiminizi saklar ve açık tesis pencerelerine uygular.
 
 ## Veri ekleme
 

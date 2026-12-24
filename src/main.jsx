@@ -18,6 +18,8 @@ import {
 } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
+import './mobile.css'
+import photos from './photos.json'
 import { sites, sectors, icons } from './data'
 import Atlas from './Atlas'
 import Factory from './Factory'
@@ -90,6 +92,30 @@ function leaveFactory() {
   else location.replace(location.pathname + location.search)
 }
 
+const compactScreen = matchMedia(
+  '(max-width: 799px), (max-height: 500px) and (max-width: 1000px)',
+)
+
+function SitePreview({ site }) {
+  return (
+    <>
+      <img
+        loading="lazy"
+        decoding="async"
+        src={photos[site.slug][0].src}
+        alt=""
+      />
+      <div>
+        <strong>{site.name}</strong>
+        <small>
+          {site.city} · {sectors[site.sector]}
+        </small>
+      </div>
+      <ChevronRight />
+    </>
+  )
+}
+
 function App() {
   const theme = useTheme()
   const [detail, setDetail] = useState(routedSite)
@@ -136,15 +162,51 @@ function App() {
   const [page, show] = useState('map'),
     [focus, select] = useState(null),
     [cluster, group] = useState(null)
-  const [reset, home] = useState(0),
-    [collapsed, collapse] = useState(innerWidth < 800)
+  const [reset, home] = useState(0)
+  const [mobile, setMobile] = useState(compactScreen.matches)
+  const [collapsed, collapse] = useState(false)
+  const mapView = useRef(null)
+  const filters = useRef(null)
+  const strip = useRef(null)
+  const sheet = useRef(null)
+  const scroll = useRef({})
   const input = useRef()
   useEffect(() => {
-    const q = matchMedia('(max-width:799px)')
-    const onChange = () => collapse(q.matches)
-    q.addEventListener('change', onChange)
-    return () => q.removeEventListener('change', onChange)
+    const onChange = () => setMobile(compactScreen.matches)
+    compactScreen.addEventListener('change', onChange)
+    return () => compactScreen.removeEventListener('change', onChange)
   }, [])
+  useEffect(() => {
+    if (detail || !mobile) return
+    const viewport = window.visualViewport
+    const resize = () => {
+      const inset = viewport
+        ? innerHeight - viewport.height - viewport.offsetTop
+        : 0
+      document.documentElement.style.setProperty(
+        '--keyboard',
+        Math.max(0, inset) + 'px',
+      )
+    }
+    resize()
+    viewport?.addEventListener('resize', resize)
+    viewport?.addEventListener('scroll', resize)
+    return () => {
+      viewport?.removeEventListener('resize', resize)
+      viewport?.removeEventListener('scroll', resize)
+      document.documentElement.style.removeProperty('--keyboard')
+    }
+  }, [mobile, detail])
+  useEffect(() => {
+    if (detail) return
+    if (mobile)
+      filters.current
+        ?.querySelector('.active')
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    if (strip.current) strip.current.scrollLeft = scroll.current.strip || 0
+    if (sheet.current) sheet.current.scrollTop = scroll.current.sheet || 0
+    scroll.current = {}
+  }, [detail, sector, query, page, cluster, mobile])
   const visible = sites.filter(
     (s) =>
       (!sector || s.sector === sector) &&
@@ -157,7 +219,7 @@ function App() {
     select(null)
     group(null)
     show('map')
-    if (innerWidth < 800) collapse(true)
+    search('')
   }
   function pick(items) {
     ping()
@@ -165,7 +227,7 @@ function App() {
       const site = items[0]
       const path = '#/karhana/' + site.slug
       const popup =
-        innerWidth >= 800 &&
+        !mobile &&
         !document.fullscreenElement &&
         window.open(
           path,
@@ -179,6 +241,11 @@ function App() {
         }
         return
       }
+      scroll.current = {
+        sheet: sheet.current?.scrollTop,
+        strip: strip.current?.scrollLeft,
+      }
+      input.current?.blur()
       location.hash = path
       history.replaceState({ fromAtlas: true }, '', location.href)
     } else {
@@ -191,7 +258,6 @@ function App() {
     select(null)
     group(null)
     show('list')
-    if (innerWidth < 800) collapse(true)
   }
   useEffect(() => {
     const sync = () => setFull(!!document.fullscreenElement)
@@ -203,7 +269,6 @@ function App() {
       }
       if (e.key === 'Escape') {
         close()
-        search('')
         setIntro(false)
         input.current.blur()
       }
@@ -229,8 +294,14 @@ function App() {
       />
     )
   return (
-    <main className={arriving ? 'arriving' : ''}>
+    <main
+      className={[mobile ? 'mobile' : '', arriving ? 'arriving' : ''].join(' ')}
+      data-page={page}
+      data-search={page === 'list' && query ? true : undefined}
+    >
       <Atlas
+        mapView={mapView}
+        mobile={mobile}
         day={theme.day}
         sites={visible}
         focus={focus}
@@ -247,7 +318,6 @@ function App() {
           onClick={() => {
             home((n) => n + 1)
             filter(0)
-            search('')
             close()
           }}
         >
@@ -260,6 +330,9 @@ function App() {
           <Search />
           <input
             ref={input}
+            autoComplete="off"
+            enterKeyHint="search"
+            spellCheck={false}
             placeholder="Kärhana gözle..."
             aria-label="Kärhana gözle"
             value={query}
@@ -276,13 +349,7 @@ function App() {
             }}
           />
           {query ? (
-            <button
-              aria-label="Arassala"
-              onClick={() => {
-                search('')
-                close()
-              }}
-            >
+            <button aria-label="Arassala" onClick={close}>
               <X />
             </button>
           ) : (
@@ -329,7 +396,7 @@ function App() {
           </button>
         </div>
       </header>
-      {collapsed ? (
+      {!mobile && collapsed ? (
         <button
           className="glass expand"
           onClick={() => {
@@ -341,7 +408,7 @@ function App() {
           {sectors[sector]}
         </button>
       ) : (
-        <aside className="glass">
+        <aside ref={filters} className="glass" aria-label="Pudaklar">
           <button className="panel-title" onClick={() => collapse(true)}>
             Pudaklar <ChevronLeft />
           </button>
@@ -350,6 +417,7 @@ function App() {
             return (
               <button
                 key={i}
+                aria-pressed={sector === i}
                 className={sector === i ? 'active' : ''}
                 onClick={() => {
                   filter(i)
@@ -357,7 +425,7 @@ function App() {
                   search('')
                   select(null)
                   home((n) => n + 1)
-                  if (page !== 'list' || innerWidth < 800) close()
+                  if (page !== 'list') close()
                   ping()
                 }}
               >
@@ -369,38 +437,60 @@ function App() {
           })}
         </aside>
       )}
-      <nav className="glass">
-        <button
-          className={page !== 'list' ? 'active' : ''}
-          onClick={() => {
-            search('')
-            close()
-            home((n) => n + 1)
-          }}
-        >
-          <Map />
-          Karta
-        </button>
-        <button className={page === 'list' ? 'active' : ''} onClick={list}>
-          <List />
-          Sanaw
-        </button>
-      </nav>
+      {mobile ? (
+        page === 'map' && (
+          <section className="explore">
+            <button className="open-list" onClick={list}>
+              <strong>
+                Kärhanalar <span>{visible.length}</span>
+              </strong>
+              <span>
+                <List />
+                Sanaw
+              </span>
+            </button>
+            <div ref={strip} className="preview-strip">
+              {visible.map((site) => (
+                <button key={site.id} onClick={() => pick([site])}>
+                  <SitePreview site={site} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )
+      ) : (
+        <nav className="glass">
+          <button
+            className={page !== 'list' ? 'active' : ''}
+            onClick={() => {
+              close()
+              home((n) => n + 1)
+            }}
+          >
+            <Map />
+            Karta
+          </button>
+          <button className={page === 'list' ? 'active' : ''} onClick={list}>
+            <List />
+            Sanaw
+          </button>
+        </nav>
+      )}
       {page !== 'map' && (
-        <section className="glass sheet" key={page}>
+        <section
+          ref={sheet}
+          className={
+            'glass sheet' + (cluster && page === 'list' ? ' cluster' : '')
+          }
+          key={page}
+        >
           <div className="sheet-top">
             <strong>
               {page === 'list'
                 ? 'Kärhanalar (' + rows.length + ')'
                 : 'Senagat hakynda'}
             </strong>
-            <button
-              aria-label="Ýap"
-              onClick={() => {
-                if (page === 'list') search('')
-                close()
-              }}
-            >
+            <button aria-label="Ýap" onClick={close}>
               <X />
             </button>
           </div>
@@ -411,14 +501,20 @@ function App() {
                 const Icon = icons[s.sector]
                 return (
                   <button key={s.id} onClick={() => pick([s])}>
-                    <Icon />
-                    <div>
-                      {s.name}
-                      <small>
-                        {s.region} · {s.city}
-                      </small>
-                    </div>
-                    <ChevronRight />
+                    {mobile ? (
+                      <SitePreview site={s} />
+                    ) : (
+                      <>
+                        <Icon />
+                        <div>
+                          {s.name}
+                          <small>
+                            {s.region} · {s.city}
+                          </small>
+                        </div>
+                        <ChevronRight />
+                      </>
+                    )}
                   </button>
                 )
               })}
